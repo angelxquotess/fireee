@@ -1,0 +1,46 @@
+{
+  "name": "jarvis-fire",
+  "productName": "JARVIS FIRE",
+  "version": "1.0.0",
+  "description": "JARVIS FIRE - Assistente AI futuristico con globo 3D, riconoscimento vocale, doppio clap e Ollama",
+  "main": "main.js",
+  "author": "angelxquotess",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "dist:portable": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.angelxquotess.jarvisfire",
+    "productName": "JARVIS FIRE",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "app.js",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "JARVIS FIRE"
+    }
+  }
+}

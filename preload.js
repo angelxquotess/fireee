@@ -1,0 +1,25 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('jarvis', {
+  isElectron: true,
+  minimize: () => ipcRenderer.invoke('app:minimize'),
+  close: () => ipcRenderer.invoke('app:close'),
+  quit: () => ipcRenderer.invoke('app:quit'),
+  openExternal: (url) => ipcRenderer.invoke('app:open-external', url),
+  openPath: (p) => ipcRenderer.invoke('app:open-path', p),
+  toggleHud: () => ipcRenderer.invoke('app:toggle-hud'),
+  hudVisible: () => ipcRenderer.invoke('app:hud-visible'),
+  micTrigger: () => ipcRenderer.invoke('app:mic-trigger'),
+  autostartGet: () => ipcRenderer.invoke('app:autostart-get'),
+  autostartSet: (on) => ipcRenderer.invoke('app:autostart-set', on),
+  sysInfo: () => ipcRenderer.invoke('sys:info'),
+  volUp: () => ipcRenderer.invoke('sys:vol-up'),
+  volDown: () => ipcRenderer.invoke('sys:vol-down'),
+  volMute: () => ipcRenderer.invoke('sys:vol-mute'),
+  mediaPlay: () => ipcRenderer.invoke('sys:media-play'),
+  mediaNext: () => ipcRenderer.invoke('sys:media-next'),
+  mediaPrev: () => ipcRenderer.invoke('sys:media-prev'),
+  lock: () => ipcRenderer.invoke('sys:lock'),
+  onMicStart: (cb) => ipcRenderer.on('mic:start', cb),
+  onHudVisible: (cb) => ipcRenderer.on('hud:visible', (_, v) => cb(v)),
+});
